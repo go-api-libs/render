@@ -1,0 +1,26 @@
+{
+	"description": "Go library for the Render API. Manage Render's cloud: services, deploys, Postgres and Key Value instances, environment groups, custom domains, jobs and logs.",
+	"topics": [
+		"api",
+		"api-client",
+		"api-library",
+		"go",
+		"golang",
+		"integration",
+		"openapi",
+		"openapi3",
+		"render",
+		"render-api"
+	],
+	"devtoolVersion": "v0.0.0-20261228212803-6e85e0b22826",
+	"kind": "apilib",
+	"private": true,
+	"tools": {
+		"golangci-lint": "v2.16.0",
+		"govulncheck": "v1.11.0",
+		"pkgsite": "v0.8.0"
+	},
+	"apilib": {
+		"ownGenerate": true
+	}
+}
