@@ -35,7 +35,7 @@ endif
 PATH_SEP := $(if $(findstring ;,$(PATH)),;,:)
 export PATH := $(TOOL_BIN)$(PATH_SEP)$(PATH)
 
-.PHONY: all ci ready build run record lint vet vuln test test-race cover format fix tidy deps generate verify doc tools clean
+.PHONY: all ci ready build run lint vet vuln test test-race cover format fix tidy deps generate verify doc tools clean
 
 # ci, plus the checks that need the network.
 all: ci vuln
@@ -52,10 +52,6 @@ build:
 # ARGS passes flags through, e.g. `make run ARGS=-debug`.
 run: build
 	"$(BINARY)" $(ARGS) | loggo stream
-
-# Records each call the library makes to api/interactions.json, with its keys in the environment.
-record:
-	go test -run="^TestRecord$$" -count=1 -v ./pkg/render/
 
 lint:
 	golangci-lint run

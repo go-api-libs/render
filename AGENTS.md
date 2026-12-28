@@ -248,4 +248,3 @@ suggestion again is fine, and wanted, until the owner answers it.
 Open one when the work touches it.
 
 - [When upstream outgrows cmd/generate](AGENTS/generate.md)
-- [Recording](AGENTS/recording.md)

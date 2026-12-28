@@ -9,7 +9,7 @@ at hand reads only, so every type that only an answer about a service, a
 deploy, a database or an environment group would show is still Render's
 specification alone. A recording that makes a sandbox on free plans and deletes
 it, with a key with write scopes, would type the rest; git history holds the
-test for it as first written, before it was cut down to reads.
+test that recorded the reads, and the one for the sandbox before it.
 
 ## The event details union
 
