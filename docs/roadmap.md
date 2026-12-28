@@ -2,16 +2,14 @@
 
 ## Recordings
 
-Not recorded yet. `TestRecord` in `pkg/render/record_test.go` (`make record`,
-with the key in `RENDER_API_KEY`) works in a sandbox it makes on free plans and
-deletes: an environment group, a webhook to `example.com`, a static site built
-from Render's public example, a Postgres, a Key Value and a project. Every list
-it makes is filtered to the sandbox, so none of the workspace's own resources
-are read. It needs a key with read and write scopes for environment groups,
-webhooks, services, Postgres, Key Value and projects: the key used first had
-read scopes only, and Render answered `insufficient_token_scope`.
-
-Until it is recorded, every type is Render's specification alone.
+The recordings hold reads only: the user, the workspace, its notification
+settings, the 404 for an unknown service and Postgres, the 400 for environments
+listed without a project, and lists filtered to a name no resource has. The key
+at hand reads only, so every type that only an answer about a service, a
+deploy, a database or an environment group would show is still Render's
+specification alone. A recording that makes a sandbox on free plans and deletes
+it, with a key with write scopes, would type the rest; git history holds the
+test for it as first written, before it was cut down to reads.
 
 ## The event details union
 

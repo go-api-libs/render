@@ -12692,7 +12692,8 @@
             "type": "string"
           },
           "message": {
-            "type": "string"
+            "type": "string",
+            "example": "not found: service: srv-d000000000000000000g"
           },
           "code": {
             "description": "A stable, machine-readable identifier present on specific errors that clients can handle specially. Each endpoint documents the codes it can return. The errorCode schema lists the full vocabulary of codes.",
@@ -15848,7 +15849,8 @@
           "none",
           "failure",
           "all"
-        ]
+        ],
+        "example": "all"
       },
       "OomKilled": {
         "type": "object",
@@ -15973,7 +15975,8 @@
         "enum": [
           "user",
           "team"
-        ]
+        ],
+        "example": "team"
       },
       "PatchOwnerNotificationSettings": {
         "type": "object",
@@ -27545,8 +27548,12 @@
         "schema": {
           "type": "array",
           "items": {
-            "type": "string"
-          }
+            "type": "string",
+            "example": "go-api-libs-record"
+          },
+          "example": [
+            "go-api-libs-record"
+          ]
         }
       },
       "operation": {

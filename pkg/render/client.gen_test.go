@@ -175533,3 +175533,126 @@ func TestClient_Params(t *testing.T) {
 		}
 	})
 }
+
+func TestClient_Interactions(t *testing.T) {
+	ctx := t.Context()
+	t.Setenv("RENDER_API_KEY", "**************************************************")
+
+	last := &apitest.LastBody{Next: apitest.Replay(t, "../../api/interactions.json")}
+
+	c, err := NewClient(WithHTTPClient(&http.Client{Transport: last}))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if out, err := c.GetUser(ctx); err != nil {
+		t.Fatalf("GetUser: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "GetUser", out, last.Body, jsonOpts)
+	}
+
+	if out, err := c.ListOwners(ctx, &ListOwnersParams{
+		Limit: 1,
+	}); err != nil {
+		t.Fatalf("ListOwners: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListOwners", out, last.Body, jsonOpts)
+
+		if out.unknownEnum() {
+			t.Errorf("ListOwners: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.RetrieveOwner(ctx, "************************"); err != nil {
+		t.Fatalf("RetrieveOwner: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "RetrieveOwner", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("RetrieveOwner: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.RetrieveOwnerNotificationSettings(ctx, "************************"); err != nil {
+		t.Fatalf("RetrieveOwnerNotificationSettings: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "RetrieveOwnerNotificationSettings", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("RetrieveOwnerNotificationSettings: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if _, err := c.RetrieveService(ctx, "srv-d000000000000000000g"); err == nil {
+		t.Fatal("RetrieveService: expected error")
+	} else if _, ok := errors.AsType[*APIError](err); !ok {
+		t.Fatalf("RetrieveService: got: %T, want: *APIError", err)
+	}
+
+	if _, err := c.RetrievePostgres(ctx, "dpg-d000000000000000000g-a"); err == nil {
+		t.Fatal("RetrievePostgres: expected error")
+	} else if _, ok := errors.AsType[*APIError](err); !ok {
+		t.Fatalf("RetrievePostgres: got: %T, want: *APIError", err)
+	}
+
+	if out, err := c.ListServices(ctx, &ListServicesParams{
+		Name:    []string{"go-api-libs-record"},
+		OwnerID: []string{"************************"},
+	}); err != nil {
+		t.Fatalf("ListServices: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListServices", out, last.Body, jsonOpts)
+
+		if out.unknownEnum() {
+			t.Errorf("ListServices: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListEnvGroups(ctx, &ListEnvGroupsParams{
+		Name:    []string{"go-api-libs-record"},
+		OwnerID: []string{"************************"},
+	}); err != nil {
+		t.Fatalf("ListEnvGroups: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListEnvGroups", out, last.Body, jsonOpts)
+
+		if out.unknownEnum() {
+			t.Errorf("ListEnvGroups: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListPostgres(ctx, &ListPostgresParams{
+		Name:    []string{"go-api-libs-record"},
+		OwnerID: []string{"************************"},
+	}); err != nil {
+		t.Fatalf("ListPostgres: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListPostgres", out, last.Body, jsonOpts)
+
+		if out.unknownEnum() {
+			t.Errorf("ListPostgres: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListKeyValue(ctx, &ListKeyValueParams{
+		Name:    []string{"go-api-libs-record"},
+		OwnerID: []string{"************************"},
+	}); err != nil {
+		t.Fatalf("ListKeyValue: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListKeyValue", out, last.Body, jsonOpts)
+
+		if out.unknownEnum() {
+			t.Errorf("ListKeyValue: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if _, err := c.ListEnvironments(ctx, ListEnvironmentsParams{
+		Name:    []string{"go-api-libs-record"},
+		OwnerID: []string{"************************"},
+	}); err == nil {
+		t.Fatal("ListEnvironments: expected error")
+	} else if _, ok := errors.AsType[*APIError](err); !ok {
+		t.Fatalf("ListEnvironments: got: %T, want: *APIError", err)
+	}
+}
