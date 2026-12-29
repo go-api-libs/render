@@ -1,0 +1,10 @@
+{
+	"coverage": 100,
+	"devtoolVersion": "v0.0.0-20261225195334-8162d6163ceb",
+	"kind": "apilib",
+	"tools": {
+		"golangci-lint": "v2.16.0",
+		"govulncheck": "v1.11.0",
+		"pkgsite": "v0.8.0"
+	}
+}
