@@ -3,7 +3,9 @@
 `cmd/generate` builds the library from Render's own specification,
 `api/openapi-v1_original.json`, which `go generate` fetches afresh outside a
 Claude Code session or CI, together with Render's index of its API reference,
-`api/llms.txt`.
+`api/llms.txt`. Where Render's docs refuse the fetch with 403 Forbidden, as
+the Cloudflare in front of them refuses some servers, it keeps the committed
+copy and logs that it did; any other answer but 200 fails.
 
 Upstream writes OpenAPI 3.0; the openapi library reads 3.1. `upgrade.go`
 turns the one into the other by rules, before the library reads it:
