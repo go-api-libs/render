@@ -27548,12 +27548,8 @@
         "schema": {
           "type": "array",
           "items": {
-            "type": "string",
-            "example": "go-api-libs-record"
-          },
-          "example": [
-            "go-api-libs-record"
-          ]
+            "type": "string"
+          }
         }
       },
       "operation": {
