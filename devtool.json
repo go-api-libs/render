@@ -12,7 +12,8 @@
 		"render",
 		"render-api"
 	],
-	"devtoolVersion": "v0.0.0-20261228212803-6e85e0b22826",
+	"coverage": 89.5,
+	"devtoolVersion": "v0.0.0-20261229052445-a91748f07383",
 	"kind": "apilib",
 	"private": true,
 	"tools": {
