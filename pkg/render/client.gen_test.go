@@ -172136,7 +172136,7 @@ func TestClient_Params(t *testing.T) {
 			Region:          Regions{RegionVirginia},
 			Suspended:       Suspended{SuspendedItemNotSuspended},
 			OwnerID:         []string{""},
-			IncludePreviews: true,
+			IncludePreviews: new(true),
 			Cursor:          "cursor",
 			Limit:           11,
 		})
@@ -173132,7 +173132,7 @@ func TestClient_Params(t *testing.T) {
 			Environment:       "environment",
 			Host:              "host",
 			Path:              "path",
-			Quantile:          9.5,
+			Quantile:          new(float32(9.5)),
 			Region:            "region",
 		})
 
@@ -174062,7 +174062,7 @@ func TestClient_Params(t *testing.T) {
 			Suspended:       Suspended{SuspendedItemNotSuspended},
 			OwnerID:         []string{""},
 			EnvironmentID:   []string{""},
-			IncludeReplicas: true,
+			IncludeReplicas: new(true),
 			Cursor:          "cursor",
 			Limit:           9,
 		})
@@ -174312,7 +174312,7 @@ func TestClient_Params(t *testing.T) {
 			Name:            []string{""},
 			OwnerID:         []string{""},
 			ProjectID:       "projectId",
-			IncludePreviews: true,
+			IncludePreviews: new(true),
 			Cursor:          "cursor",
 			Limit:           7,
 		})
@@ -174890,7 +174890,7 @@ func TestClient_Params(t *testing.T) {
 
 		_, _ = c.GetFlowRunStep(t.Context(), "", 0, &GetFlowRunStepParams{
 			StepKey:         "stepKey",
-			IncludeAttempts: true,
+			IncludeAttempts: new(true),
 		})
 
 		if got == nil {

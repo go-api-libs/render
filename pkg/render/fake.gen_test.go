@@ -293,7 +293,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("ListServices", func(t *testing.T) {
-		_, err := c.ListServices(t.Context(), &ListServicesParams{Name: []string{"sample"}, Type: ServiceTypes{ServiceTypeStaticSite}, EnvironmentID: []string{"sample"}, Env: ServiceRuntimes{ServiceRuntimeDocker}, Region: Regions{RegionFrankfurt}, Suspended: Suspended{SuspendedItemSuspended}, CreatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), CreatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), OwnerID: []string{"sample"}, IncludePreviews: true, Cursor: "sample", Limit: 1})
+		_, err := c.ListServices(t.Context(), &ListServicesParams{Name: []string{"sample"}, Type: ServiceTypes{ServiceTypeStaticSite}, EnvironmentID: []string{"sample"}, Env: ServiceRuntimes{ServiceRuntimeDocker}, Region: Regions{RegionFrankfurt}, Suspended: Suspended{SuspendedItemSuspended}, CreatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), CreatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), OwnerID: []string{"sample"}, IncludePreviews: new(true), Cursor: "sample", Limit: 1})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -790,7 +790,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("GetHTTPLatency", func(t *testing.T) {
-		_, err := c.GetHTTPLatency(t.Context(), &GetHTTPLatencyParams{StartTime: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), EndTime: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), ResolutionSeconds: 1.5, Resource: "sample", Service: "sample", Project: "sample", Environment: "sample", Host: "sample", Path: "sample", Quantile: 1.5, Region: "sample"})
+		_, err := c.GetHTTPLatency(t.Context(), &GetHTTPLatencyParams{StartTime: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), EndTime: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), ResolutionSeconds: 1.5, Resource: "sample", Service: "sample", Project: "sample", Environment: "sample", Host: "sample", Path: "sample", Quantile: new(float32(1.5)), Region: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -1042,7 +1042,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("ListPostgres", func(t *testing.T) {
-		_, err := c.ListPostgres(t.Context(), &ListPostgresParams{Name: []string{"sample"}, Region: Regions{RegionFrankfurt}, Suspended: Suspended{SuspendedItemSuspended}, CreatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), CreatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), OwnerID: []string{"sample"}, EnvironmentID: []string{"sample"}, IncludeReplicas: true, Cursor: "sample", Limit: 1})
+		_, err := c.ListPostgres(t.Context(), &ListPostgresParams{Name: []string{"sample"}, Region: Regions{RegionFrankfurt}, Suspended: Suspended{SuspendedItemSuspended}, CreatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), CreatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), OwnerID: []string{"sample"}, EnvironmentID: []string{"sample"}, IncludeReplicas: new(true), Cursor: "sample", Limit: 1})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -1392,7 +1392,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("ListBuildSources", func(t *testing.T) {
-		_, err := c.ListBuildSources(t.Context(), &ListBuildSourcesParams{Name: []string{"sample"}, OwnerID: []string{"sample"}, ProjectID: "sample", IncludePreviews: true, CreatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), CreatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), Cursor: "sample", Limit: 1})
+		_, err := c.ListBuildSources(t.Context(), &ListBuildSourcesParams{Name: []string{"sample"}, OwnerID: []string{"sample"}, ProjectID: "sample", IncludePreviews: new(true), CreatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), CreatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), Cursor: "sample", Limit: 1})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -1728,7 +1728,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("GetFlowRunStep", func(t *testing.T) {
-		_, err := c.GetFlowRunStep(t.Context(), "sample", 1, &GetFlowRunStepParams{StepKey: "sample", IncludeAttempts: true})
+		_, err := c.GetFlowRunStep(t.Context(), "sample", 1, &GetFlowRunStepParams{StepKey: "sample", IncludeAttempts: new(true)})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -3288,7 +3288,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("ListServices", func(t *testing.T) {
-		if _, err := c.ListServices(t.Context(), &ListServicesParams{Name: []string{"sample"}, Type: ServiceTypes{ServiceTypeStaticSite}, EnvironmentID: []string{"sample"}, Env: ServiceRuntimes{ServiceRuntimeDocker}, Region: Regions{RegionFrankfurt}, Suspended: Suspended{SuspendedItemSuspended}, CreatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), CreatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), OwnerID: []string{"sample"}, IncludePreviews: true, Cursor: "sample", Limit: 1}); err != nil {
+		if _, err := c.ListServices(t.Context(), &ListServicesParams{Name: []string{"sample"}, Type: ServiceTypes{ServiceTypeStaticSite}, EnvironmentID: []string{"sample"}, Env: ServiceRuntimes{ServiceRuntimeDocker}, Region: Regions{RegionFrankfurt}, Suspended: Suspended{SuspendedItemSuspended}, CreatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), CreatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), OwnerID: []string{"sample"}, IncludePreviews: new(true), Cursor: "sample", Limit: 1}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -3708,7 +3708,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("GetHTTPLatency", func(t *testing.T) {
-		if _, err := c.GetHTTPLatency(t.Context(), &GetHTTPLatencyParams{StartTime: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), EndTime: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), ResolutionSeconds: 1.5, Resource: "sample", Service: "sample", Project: "sample", Environment: "sample", Host: "sample", Path: "sample", Quantile: 1.5, Region: "sample"}); err != nil {
+		if _, err := c.GetHTTPLatency(t.Context(), &GetHTTPLatencyParams{StartTime: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), EndTime: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), ResolutionSeconds: 1.5, Resource: "sample", Service: "sample", Project: "sample", Environment: "sample", Host: "sample", Path: "sample", Quantile: new(float32(1.5)), Region: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -3924,7 +3924,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("ListPostgres", func(t *testing.T) {
-		if _, err := c.ListPostgres(t.Context(), &ListPostgresParams{Name: []string{"sample"}, Region: Regions{RegionFrankfurt}, Suspended: Suspended{SuspendedItemSuspended}, CreatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), CreatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), OwnerID: []string{"sample"}, EnvironmentID: []string{"sample"}, IncludeReplicas: true, Cursor: "sample", Limit: 1}); err != nil {
+		if _, err := c.ListPostgres(t.Context(), &ListPostgresParams{Name: []string{"sample"}, Region: Regions{RegionFrankfurt}, Suspended: Suspended{SuspendedItemSuspended}, CreatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), CreatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), OwnerID: []string{"sample"}, EnvironmentID: []string{"sample"}, IncludeReplicas: new(true), Cursor: "sample", Limit: 1}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -4224,7 +4224,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("ListBuildSources", func(t *testing.T) {
-		if _, err := c.ListBuildSources(t.Context(), &ListBuildSourcesParams{Name: []string{"sample"}, OwnerID: []string{"sample"}, ProjectID: "sample", IncludePreviews: true, CreatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), CreatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), Cursor: "sample", Limit: 1}); err != nil {
+		if _, err := c.ListBuildSources(t.Context(), &ListBuildSourcesParams{Name: []string{"sample"}, OwnerID: []string{"sample"}, ProjectID: "sample", IncludePreviews: new(true), CreatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), CreatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedBefore: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), UpdatedAfter: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), Cursor: "sample", Limit: 1}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -4494,7 +4494,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("GetFlowRunStep", func(t *testing.T) {
-		if _, err := c.GetFlowRunStep(t.Context(), "sample", 1, &GetFlowRunStepParams{StepKey: "sample", IncludeAttempts: true}); err != nil {
+		if _, err := c.GetFlowRunStep(t.Context(), "sample", 1, &GetFlowRunStepParams{StepKey: "sample", IncludeAttempts: new(true)}); err != nil {
 			t.Fatal(err)
 		}
 	})
