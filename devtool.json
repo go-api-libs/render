@@ -13,9 +13,8 @@
 		"render-api"
 	],
 	"coverage": 89.5,
-	"devtoolVersion": "v0.0.0-20261229052445-a91748f07383",
+	"devtoolVersion": "v0.0.0-20261229162539-c1932bbce989",
 	"kind": "apilib",
-	"private": true,
 	"tools": {
 		"golangci-lint": "v2.16.0",
 		"govulncheck": "v1.11.0",
