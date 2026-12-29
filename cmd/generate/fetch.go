@@ -5,6 +5,7 @@ import (
 	"encoding/json/jsontext"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"os"
 
@@ -30,48 +31,57 @@ func fetchUpstream(ctx context.Context) error {
 	}
 
 	eg, ctx := errgroup.WithContext(ctx)
-
-	eg.Go(func() error {
-		b, err := fetch(ctx, originalURL)
-		if err != nil {
-			return err
-		}
-
-		v := jsontext.Value(b)
-		if err := v.Indent(jsontext.WithIndent("  ")); err != nil {
-			return fmt.Errorf("%s: %w", originalURL, err)
-		}
-
-		return os.WriteFile(originalPath, append(v, '\n'), 0o644)
-	})
-
-	eg.Go(func() error {
-		b, err := fetch(ctx, referenceURL)
-		if err != nil {
-			return err
-		}
-
-		return os.WriteFile(referencePath, b, 0o644)
-	})
+	eg.Go(func() error { return fetch(ctx, originalURL, originalPath, indent) })
+	eg.Go(func() error { return fetch(ctx, referenceURL, referencePath, verbatim) })
 
 	return eg.Wait()
 }
 
-func fetch(ctx context.Context, url string) ([]byte, error) {
+// fetch replaces the copy at path with what url serves, as conv turns it. Where the server refuses the request, as the
+// Cloudflare in front of Render's docs refuses some servers, it keeps the copy and logs that it did; any other answer
+// but 200 fails.
+func fetch(ctx context.Context, url, path string, conv func([]byte) ([]byte, error)) error {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
 	if err != nil {
-		return nil, err
+		return err
 	}
 
 	rsp, err := http.DefaultClient.Do(req)
 	if err != nil {
-		return nil, err
+		return err
 	}
 	defer rsp.Body.Close()
 
-	if rsp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("%s: %s", url, rsp.Status)
+	switch rsp.StatusCode {
+	case http.StatusOK:
+	case http.StatusForbidden:
+		log.Printf("%s: %s, so %s stays as it is", url, rsp.Status, path)
+		return nil
+	default:
+		return fmt.Errorf("%s: %s", url, rsp.Status)
 	}
 
-	return io.ReadAll(rsp.Body)
+	b, err := io.ReadAll(rsp.Body)
+	if err != nil {
+		return err
+	}
+
+	if b, err = conv(b); err != nil {
+		return fmt.Errorf("%s: %w", url, err)
+	}
+
+	return os.WriteFile(path, b, 0o644)
 }
+
+// indent indents a JSON document and ends it with a newline.
+func indent(b []byte) ([]byte, error) {
+	v := jsontext.Value(b)
+	if err := v.Indent(jsontext.WithIndent("  ")); err != nil {
+		return nil, err
+	}
+
+	return append(v, '\n'), nil
+}
+
+// verbatim returns b as it is.
+func verbatim(b []byte) ([]byte, error) { return b, nil }
