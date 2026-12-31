@@ -3,8 +3,12 @@
 
 [![OpenAPI](https://img.shields.io/badge/OpenAPI-3.1.0-blue)](./api/openapi.json) [![Go Reference](https://pkg.go.dev/badge/github.com/go-api-libs/render.svg)](https://pkg.go.dev/github.com/go-api-libs/render) ![Code Coverage](https://img.shields.io/badge/coverage-89%25-green) [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-Render is a cloud for web services, static sites, cron jobs, Postgres and Key Value. This library calls the
-[Render API](https://api-docs.render.com/reference/introduction) from Go. It is generated from Render's own OpenAPI
+<h3 align="center">Manage what you host on Render, in Go</h3>
+
+A Go client for [Render](https://render.com), a cloud that runs websites, web services and databases. It lists and changes your services, starts deploys, reads logs, and manages databases, environment variables and domains.
+
+It calls the
+[Render API](https://api-docs.render.com/reference/introduction) and is generated from Render's own OpenAPI
 specification.
 
 ## Usage
