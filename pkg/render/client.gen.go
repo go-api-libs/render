@@ -19677,7 +19677,6 @@ func (c *Client) StreamTaskRunsEvents(ctx context.Context, params StreamTaskRuns
 
 	req := (&http.Request{
 		Header: http.Header{
-			"Accept":        []string{"text/event-stream"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},

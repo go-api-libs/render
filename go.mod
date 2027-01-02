@@ -13,7 +13,7 @@ require (
 	github.com/MarkRosemaker/cassette v0.0.0-20261231230138-886d80a2030d
 	github.com/MarkRosemaker/jsonutil v0.0.0-20261231230128-8f99ec7c7ed9
 	github.com/MarkRosemaker/openapi v0.0.0-20270102050307-712b65c1ad42
-	github.com/MarkRosemaker/openapi-codegen v0.0.0-20270102050714-e5c60c8ab04e
+	github.com/MarkRosemaker/openapi-codegen v0.0.0-20270102153503-780855d9bf4c
 	github.com/MarkRosemaker/openapi-compress v0.0.0-20270102050543-9999173856b6
 	github.com/MarkRosemaker/openapi-edit v0.0.0-20270102050348-061a1ec543fd
 	github.com/MarkRosemaker/openapi-enrich v0.0.0-20270102050506-65e4c9f11fc4
